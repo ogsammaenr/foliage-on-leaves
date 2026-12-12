@@ -8,9 +8,9 @@
 		"FoliageOnLeaves"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/foliage-on-leaves",
-		"sources": "https://github.com/foliageonleaves/foliage-on-leaves",
-		"issues": "https://github.com/foliageonleaves/foliage-on-leaves/issues"
+		"homepage": "https://github.com/ogsammaenr/foliage-on-leaves",
+		"sources": "https://github.com/ogsammaenr/foliage-on-leaves",
+		"issues": "https://github.com/ogsammaenr/foliage-on-leaves/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/foliageonleaves/icon.png",
