@@ -1,0 +1,58 @@
+{
+	"modmenu.nameTranslation.foliageonleaves": "Foliage On Leaves",
+	"modmenu.descriptionTranslation.foliageonleaves": "Vanilla ve modlu ot, eğrelti otu, çiçek, fidan ve mantarları yaprakların üzerine yerleştirin; spore blossom, hanging roots, pale hanging moss ve sarmaşıkları yaprakların altına asın. Otomatik kalıcı yaprak, büyüme koruması ve tam Mod Menu ayarı içerir.",
+	"modmenu.summaryTranslation.foliageonleaves": "Vanilla ve modlu yaprakların üstünü ve altını bitki, çiçek ve sarkan dekorasyonlarla süsleyin.",
+
+	"config.foliageonleaves.title": "Foliage On Leaves Ayarları",
+	"config.foliageonleaves.section.top_placement": "Yaprak Üstü Yerleştirme",
+	"config.foliageonleaves.section.under_leaf": "Yaprak Altı Dekorasyonu",
+	"config.foliageonleaves.section.server_side": "Sunucu Tarafı / Vanilla Client Desteği",
+	"config.foliageonleaves.section.custom_lists": "Özel Blok ID Listeleri (Virgülle Ayrılmış)",
+	"config.foliageonleaves.button.reset": "Varsayılana Sıfırla",
+	"config.foliageonleaves.hint.block_ids": "örn. minecraft:moss_block, modid:ozel_bitki",
+
+	"config.foliageonleaves.option.enabled": "Yaprak Üstü Bitkileri Aktif Et",
+	"config.foliageonleaves.tooltip.enabled": "Vanilla ve modlu ot, eğrelti otu, çalı ve çiçeklerin yaprakların üzerine koyulabilmesini açıp kapatır.",
+
+	"config.foliageonleaves.option.make_leaf_persistent_on_plant": "Yaprağı Kalıcı Yap (Üst)",
+	"config.foliageonleaves.tooltip.make_leaf_persistent_on_plant": "Oyuncu yaprağın üstüne bitki koyduğunda altındaki yaprağı otomatik PERSISTENT=true yaparak doğal çürümeyi önler.",
+
+	"config.foliageonleaves.option.allow_saplings_on_leaves": "Fidan ve Azalea'ya İzin Ver",
+	"config.foliageonleaves.tooltip.allow_saplings_on_leaves": "Vanilla ve modlu fidanların, azalea çalılarının ve mangrove propagule'lerin yaprak üstüne yerleştirilmesine izin verir.",
+
+	"config.foliageonleaves.option.prevent_sapling_growth_on_leaves": "Yaprakta Fidan Büyümesini Engelle",
+	"config.foliageonleaves.tooltip.prevent_sapling_growth_on_leaves": "Yaprak üstündeki fidan ve azalea'ların random tick, kemik tozu veya TreeGrower ile ağaca büyümesini engeller.",
+
+	"config.foliageonleaves.option.allow_mushrooms_and_fungi_on_leaves": "Mantar ve Nether Fungus'a İzin Ver",
+	"config.foliageonleaves.tooltip.allow_mushrooms_and_fungi_on_leaves": "Kırmızı/kahverengi mantarlar ile kızıl/çarpık nether fungus'larının (modlular dahil) yaprak üstüne koyulmasına izin verir.",
+
+	"config.foliageonleaves.option.prevent_mushroom_growth_on_leaves": "Mantar ve Fungus Büyümesini Engelle",
+	"config.foliageonleaves.tooltip.prevent_mushroom_growth_on_leaves": "Yaprak üstündeki mantarların yayılmasını ve mantar/nether fungus'ların kemik tozuyla dev mantara büyümesini engeller.",
+
+	"config.foliageonleaves.option.allow_crops_on_leaves": "Tarım Ekinlerine İzin Ver",
+	"config.foliageonleaves.tooltip.allow_crops_on_leaves": "Opsiyonel: Buğday, havuç, balkabağı sapı ve nether wart gibi tarım ekinlerinin yaprak üstüne dikilmesine izin verir.",
+
+	"config.foliageonleaves.option.allow_under_leaf_decoration": "Yaprak Altı Dekorasyonuna İzin Ver",
+	"config.foliageonleaves.tooltip.allow_under_leaf_decoration": "Spore Blossom, Hanging Roots, Pale Hanging Moss, Cave Vines (Glow Berries), Weeping Vines, sarkan Mangrove Propagule ve modlu sarkan bitkilerin yaprak altına asılmasına izin verir.",
+
+	"config.foliageonleaves.option.make_leaf_persistent_on_under_plant": "Yaprağı Kalıcı Yap (Alt)",
+	"config.foliageonleaves.tooltip.make_leaf_persistent_on_under_plant": "Oyuncu yaprağın altına dekorasyon astığında üstündeki yaprağı otomatik PERSISTENT=true yapar.",
+
+	"config.foliageonleaves.option.vanilla_client_feedback": "Vanilla Client Ses ve El Animasyonu",
+	"config.foliageonleaves.tooltip.vanilla_client_feedback": "Dedicated sunucularda modsuz (vanilla) oyunculara blok yerleştirme sesi, el sallama animasyonu ve kemik tozu envanter senkronizasyonu gönderir.",
+
+	"config.foliageonleaves.option.custom_leaf_blocks": "Ekstra Yaprak Yüzeyleri",
+	"config.foliageonleaves.tooltip.custom_leaf_blocks": "#minecraft:leaves ve LeavesBlock dışında yaprak yüzeyi sayılacak blok ID'leri (virgülle ayrılmış).",
+
+	"config.foliageonleaves.option.excluded_leaf_blocks": "Hariç Tutulan Yapraklar",
+	"config.foliageonleaves.tooltip.excluded_leaf_blocks": "Üstüne veya altına bitki koyulamayacak yaprak blok ID'leri (virgülle ayrılmış).",
+
+	"config.foliageonleaves.option.custom_allowed_plants": "Ekstra İzinli Bitkiler",
+	"config.foliageonleaves.tooltip.custom_allowed_plants": "Yaprak üstüne koyulmasına açıkça izin verilecek ekstra blok ID'leri (virgülle ayrılmış).",
+
+	"config.foliageonleaves.option.custom_blocked_plants": "Engellenen Bitkiler",
+	"config.foliageonleaves.tooltip.custom_blocked_plants": "Yaprak üstüne koyulması engellenecek blok ID'leri (virgülle ayrılmış).",
+
+	"config.foliageonleaves.option.custom_hangable_plants": "Ekstra Yaprak Altı Süsleri",
+	"config.foliageonleaves.tooltip.custom_hangable_plants": "Yaprak altına asılmasına açıkça izin verilecek ekstra blok ID'leri (virgülle ayrılmış)."
+}

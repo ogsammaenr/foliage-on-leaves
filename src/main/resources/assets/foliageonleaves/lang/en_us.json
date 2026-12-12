@@ -1,0 +1,58 @@
+{
+	"modmenu.nameTranslation.foliageonleaves": "Foliage On Leaves",
+	"modmenu.descriptionTranslation.foliageonleaves": "Place vanilla & modded plants, grasses, ferns, flowers, saplings, and mushrooms on top of leaves — and hang spore blossoms, hanging roots, pale hanging moss, and vines underneath leaves — with leaf persistence, growth protection, and full config.",
+	"modmenu.summaryTranslation.foliageonleaves": "Decorate the tops and undersides of vanilla & modded leaves with plants, flowers, and hanging foliage.",
+
+	"config.foliageonleaves.title": "Foliage On Leaves Settings",
+	"config.foliageonleaves.section.top_placement": "Top-of-Leaf Placement",
+	"config.foliageonleaves.section.under_leaf": "Under-Leaf Hanging Decoration",
+	"config.foliageonleaves.section.server_side": "Server-Side / Vanilla Client Support",
+	"config.foliageonleaves.section.custom_lists": "Custom Block IDs (Comma-Separated)",
+	"config.foliageonleaves.button.reset": "Reset Defaults",
+	"config.foliageonleaves.hint.block_ids": "e.g. minecraft:moss_block, somemod:custom_plant",
+
+	"config.foliageonleaves.option.enabled": "Enable Plants on Leaves",
+	"config.foliageonleaves.tooltip.enabled": "Master toggle allowing vanilla and modded grasses, ferns, bushes, and flowers to be placed on top of leaf blocks.",
+
+	"config.foliageonleaves.option.make_leaf_persistent_on_plant": "Keep Leaf Persistent (Top)",
+	"config.foliageonleaves.tooltip.make_leaf_persistent_on_plant": "Automatically sets PERSISTENT=true on the leaf block below when a player places a plant on top of it, preventing natural leaf decay.",
+
+	"config.foliageonleaves.option.allow_saplings_on_leaves": "Allow Saplings & Azaleas",
+	"config.foliageonleaves.tooltip.allow_saplings_on_leaves": "Allows vanilla and modded saplings, azaleas, and grounded mangrove propagules to be placed on top of leaves.",
+
+	"config.foliageonleaves.option.prevent_sapling_growth_on_leaves": "Prevent Sapling Growth on Leaves",
+	"config.foliageonleaves.tooltip.prevent_sapling_growth_on_leaves": "Keeps saplings and azaleas on leaves purely decorative by blocking random ticks, bonemeal, and tree growth.",
+
+	"config.foliageonleaves.option.allow_mushrooms_and_fungi_on_leaves": "Allow Mushrooms & Nether Fungi",
+	"config.foliageonleaves.tooltip.allow_mushrooms_and_fungi_on_leaves": "Allows red/brown mushrooms and crimson/warped fungi (including modded ones) to be placed on top of leaves.",
+
+	"config.foliageonleaves.option.prevent_mushroom_growth_on_leaves": "Prevent Mushroom & Fungus Growth",
+	"config.foliageonleaves.tooltip.prevent_mushroom_growth_on_leaves": "Prevents mushrooms and nether fungi on leaves from spreading via random ticks or growing into huge mushrooms/fungi with bonemeal.",
+
+	"config.foliageonleaves.option.allow_crops_on_leaves": "Allow Crops on Leaves",
+	"config.foliageonleaves.tooltip.allow_crops_on_leaves": "Optional: allows farmland crops (wheat, carrots, stems, nether wart, etc.) to be placed on top of leaves.",
+
+	"config.foliageonleaves.option.allow_under_leaf_decoration": "Allow Under-Leaf Decorations",
+	"config.foliageonleaves.tooltip.allow_under_leaf_decoration": "Allows Spore Blossoms, Hanging Roots, Pale Hanging Moss, Cave Vines (Glow Berries), Weeping Vines, Hanging Propagules, and modded ceiling plants to hang underneath any leaf block.",
+
+	"config.foliageonleaves.option.make_leaf_persistent_on_under_plant": "Keep Leaf Persistent (Under)",
+	"config.foliageonleaves.tooltip.make_leaf_persistent_on_under_plant": "Automatically sets PERSISTENT=true on the leaf block above when a player hangs a decoration underneath it.",
+
+	"config.foliageonleaves.option.vanilla_client_feedback": "Vanilla Client Sound & Swing Sync",
+	"config.foliageonleaves.tooltip.vanilla_client_feedback": "On dedicated servers, sends hand-swing animation, placement sound, and bonemeal inventory resync packets so unmodded vanilla clients feel native.",
+
+	"config.foliageonleaves.option.custom_leaf_blocks": "Extra Leaf Surfaces",
+	"config.foliageonleaves.tooltip.custom_leaf_blocks": "Comma-separated block IDs to treat as leaf surfaces in addition to #minecraft:leaves and LeavesBlock subclasses.",
+
+	"config.foliageonleaves.option.excluded_leaf_blocks": "Excluded Leaf Surfaces",
+	"config.foliageonleaves.tooltip.excluded_leaf_blocks": "Comma-separated leaf block IDs that should NOT support plants or hanging decorations.",
+
+	"config.foliageonleaves.option.custom_allowed_plants": "Extra Allowed Plants",
+	"config.foliageonleaves.tooltip.custom_allowed_plants": "Comma-separated block IDs explicitly allowed to be placed on top of leaves.",
+
+	"config.foliageonleaves.option.custom_blocked_plants": "Blocked Plants",
+	"config.foliageonleaves.tooltip.custom_blocked_plants": "Comma-separated block IDs explicitly prevented from being placed on top of leaves.",
+
+	"config.foliageonleaves.option.custom_hangable_plants": "Extra Under-Leaf Decorations",
+	"config.foliageonleaves.tooltip.custom_hangable_plants": "Comma-separated block IDs explicitly allowed to hang underneath leaf blocks."
+}
