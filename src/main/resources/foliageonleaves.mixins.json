@@ -1,0 +1,26 @@
+{
+	"required": true,
+	"package": "com.foliageonleaves.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AzaleaBlockMixin",
+		"BlockItemMixin",
+		"BlockStateBaseMixin",
+		"BoneMealItemMixin",
+		"CommandsMixin",
+		"GrowingPlantBlockAccessor",
+		"GrowingPlantBlockMixin",
+		"HangingMossBlockMixin",
+		"HangingRootsBlockMixin",
+		"MangrovePropaguleBlockMixin",
+		"MushroomBlockMixin",
+		"NetherFungusBlockMixin",
+		"SaplingBlockMixin",
+		"SporeBlossomBlockMixin",
+		"TreeGrowerMixin",
+		"VegetationBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
