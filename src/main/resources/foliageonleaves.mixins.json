@@ -8,6 +8,7 @@
 		"BlockStateBaseMixin",
 		"BoneMealItemMixin",
 		"CommandsMixin",
+		"FeaturePlacerMixin",
 		"GrowingPlantBlockAccessor",
 		"GrowingPlantBlockMixin",
 		"HangingMossBlockMixin",
@@ -16,9 +17,11 @@
 		"MushroomBlockMixin",
 		"NetherFungusBlockMixin",
 		"SaplingBlockMixin",
+		"SimpleBlockFeatureMixin",
 		"SporeBlossomBlockMixin",
 		"TreeGrowerMixin",
-		"VegetationBlockMixin"
+		"VegetationBlockMixin",
+		"WouldSurvivePredicateMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

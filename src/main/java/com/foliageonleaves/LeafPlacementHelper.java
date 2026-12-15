@@ -4,6 +4,7 @@ import com.foliageonleaves.config.FoliageConfig;
 import com.foliageonleaves.mixin.GrowingPlantBlockAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -48,7 +49,39 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * </ul>
  */
 public final class LeafPlacementHelper {
+	private static final ThreadLocal<int[]> LEAF_PLACEMENT_SUPPRESSION_DEPTH =
+			ThreadLocal.withInitial(() -> new int[1]);
+
 	private LeafPlacementHelper() {
+	}
+
+	/**
+	 * Temporarily suppresses this mod's leaf-placement and survival overrides on the current
+	 * thread (e.g. during worldgen feature placement, survival predicates, or natural mushroom
+	 * spreading) so Minecraft's original vanilla rules run untouched.
+	 * Always pair with {@link #popLeafPlacementSuppression()} in a {@code finally} block.
+	 */
+	public static void pushLeafPlacementSuppression() {
+		LEAF_PLACEMENT_SUPPRESSION_DEPTH.get()[0]++;
+	}
+
+	/**
+	 * Ends one level of leaf-placement suppression started by {@link #pushLeafPlacementSuppression()}.
+	 */
+	public static void popLeafPlacementSuppression() {
+		final int[] depth = LEAF_PLACEMENT_SUPPRESSION_DEPTH.get();
+		if (depth[0] > 0) {
+			depth[0]--;
+		}
+	}
+
+	/**
+	 * Returns {@code true} when leaf-placement overrides must step aside so vanilla Minecraft
+	 * behavior runs untouched (during chunk generation via {@link WorldGenRegion}, feature
+	 * placement, worldgen survival predicates, or natural block spreading).
+	 */
+	public static boolean isLeafPlacementSuppressed(final BlockGetter level) {
+		return level instanceof WorldGenRegion || LEAF_PLACEMENT_SUPPRESSION_DEPTH.get()[0] > 0;
 	}
 
 	/**
@@ -168,6 +201,13 @@ public final class LeafPlacementHelper {
 	}
 
 	public static boolean canPlaceBlockOnLeaf(final Block block, final BlockState floorState) {
+		return canPlaceBlockOnLeaf(block, floorState, null);
+	}
+
+	public static boolean canPlaceBlockOnLeaf(final Block block, final BlockState floorState, final BlockGetter level) {
+		if (isLeafPlacementSuppressed(level)) {
+			return false;
+		}
 		return block != null
 				&& isLeafSurface(floorState)
 				&& isEligiblePlant(block.defaultBlockState());
@@ -193,6 +233,9 @@ public final class LeafPlacementHelper {
 	 * Returns {@code true} if {@code state} may survive on top of a leaf block at {@code pos}.
 	 */
 	public static boolean canSurviveOnLeaves(final BlockState state, final LevelReader level, final BlockPos pos) {
+		if (isLeafPlacementSuppressed(level)) {
+			return false;
+		}
 		return isEligiblePlant(state) && isOnLeafSurface(level, pos);
 	}
 
@@ -200,7 +243,7 @@ public final class LeafPlacementHelper {
 	 * Returns {@code true} if {@code state} may hang underneath a leaf block at {@code pos}.
 	 */
 	public static boolean canHangUnderLeaves(final BlockState state, final LevelReader level, final BlockPos pos) {
-		if (!isEligibleUnderLeafPlant(state)) {
+		if (isLeafPlacementSuppressed(level) || !isEligibleUnderLeafPlant(state)) {
 			return false;
 		}
 		if (state.getBlock() instanceof SporeBlossomBlock && level.isWaterAt(pos)) {
@@ -213,6 +256,9 @@ public final class LeafPlacementHelper {
 	 * Overload for {@link HangingMossBlock#canStayAtPosition} which takes a {@link BlockGetter}.
 	 */
 	public static boolean canHangingMossStayUnderLeaves(final BlockState state, final BlockGetter level, final BlockPos pos) {
+		if (isLeafPlacementSuppressed(level)) {
+			return false;
+		}
 		return isEligibleUnderLeafPlant(state) && isUnderLeafSurface(level, pos);
 	}
 

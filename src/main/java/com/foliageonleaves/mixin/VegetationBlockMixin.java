@@ -28,7 +28,7 @@ public abstract class VegetationBlockMixin {
 			return;
 		}
 		final Block self = (Block) (Object) this;
-		if (LeafPlacementHelper.canPlaceBlockOnLeaf(self, floorState)) {
+		if (LeafPlacementHelper.canPlaceBlockOnLeaf(self, floorState, level)) {
 			cir.setReturnValue(true);
 		}
 	}
