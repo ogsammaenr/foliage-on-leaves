@@ -1,6 +1,8 @@
 package com.foliageonleaves.mixin;
 
 import com.foliageonleaves.LeafPlacementHelper;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -42,6 +44,22 @@ public abstract class MushroomBlockMixin {
 	) {
 		if (LeafPlacementHelper.shouldPreventGrowthOnLeaves(state, level, pos)) {
 			cir.setReturnValue(false);
+		}
+	}
+
+	@WrapMethod(method = "randomTick")
+	private void foliageonleaves$preventNaturalSpreadOntoLeaves(
+			final BlockState state,
+			final ServerLevel level,
+			final BlockPos pos,
+			final RandomSource random,
+			final Operation<Void> original
+	) {
+		LeafPlacementHelper.pushLeafPlacementSuppression();
+		try {
+			original.call(state, level, pos, random);
+		} finally {
+			LeafPlacementHelper.popLeafPlacementSuppression();
 		}
 	}
 }
