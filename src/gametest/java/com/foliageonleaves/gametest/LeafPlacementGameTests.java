@@ -5,8 +5,14 @@ import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.placement.TreePlacements;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -828,6 +834,180 @@ public final class LeafPlacementGameTests {
 		} finally {
 			FoliageConfig.save(original);
 		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void worldgenPredicatesAndTreePlacedFeaturesRejectLeaves(final GameTestHelper helper) {
+		final ServerLevel level = helper.getLevel();
+		final BlockPos leafPos = helper.absolutePos(new BlockPos(2, 2, 2));
+		final BlockPos aboveLeaf = leafPos.above();
+		final BlockPos underLeaf = leafPos.below();
+		final BlockPos grassPos = helper.absolutePos(new BlockPos(4, 2, 2));
+		final BlockPos aboveGrass = grassPos.above();
+
+		level.setBlockAndUpdate(leafPos, Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+		level.setBlockAndUpdate(aboveLeaf, Blocks.AIR.defaultBlockState());
+		level.setBlockAndUpdate(underLeaf, Blocks.AIR.defaultBlockState());
+		level.setBlockAndUpdate(grassPos, Blocks.GRASS_BLOCK.defaultBlockState());
+		level.setBlockAndUpdate(aboveGrass, Blocks.AIR.defaultBlockState());
+
+		// Worldgen survival predicates must treat leaves identically to vanilla (false)
+		helper.assertFalse(
+				BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING).test(level, aboveLeaf),
+				"WouldSurvivePredicate must reject oak sapling on top of oak leaves"
+		);
+		helper.assertFalse(
+				BlockPredicate.wouldSurvive(Blocks.SPRUCE_SAPLING).test(level, aboveLeaf),
+				"WouldSurvivePredicate must reject spruce sapling on top of oak leaves"
+		);
+		helper.assertFalse(
+				BlockPredicate.wouldSurvive(Blocks.POPPY).test(level, aboveLeaf),
+				"WouldSurvivePredicate must reject poppy on top of oak leaves"
+		);
+		helper.assertFalse(
+				BlockPredicate.wouldSurvive(Blocks.SHORT_GRASS).test(level, aboveLeaf),
+				"WouldSurvivePredicate must reject short grass on top of oak leaves"
+		);
+		helper.assertFalse(
+				BlockPredicate.wouldSurvive(Blocks.SPORE_BLOSSOM).test(level, underLeaf),
+				"WouldSurvivePredicate must reject spore blossom underneath oak leaves"
+		);
+		// While still accepting vanilla ground blocks
+		helper.assertTrue(
+				BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING).test(level, aboveGrass),
+				"WouldSurvivePredicate must still accept oak sapling on grass block"
+		);
+
+		// Vanilla OAK_CHECKED tree PlacedFeature must refuse to generate a tree on top of leaves
+		final PlacedFeature oakChecked = level.registryAccess()
+				.lookupOrThrow(Registries.PLACED_FEATURE)
+				.getOrThrow(TreePlacements.OAK_CHECKED)
+				.value();
+		final boolean placedTree = oakChecked.place(
+				level,
+				level.getChunkSource().getGenerator(),
+				level.getRandom(),
+				aboveLeaf
+		);
+		helper.assertFalse(placedTree, "OAK_CHECKED PlacedFeature must not generate a tree on top of oak leaves");
+		helper.assertTrue(
+				level.getBlockState(aboveLeaf).isAir(),
+				"Space above oak leaves must remain air after OAK_CHECKED attempt"
+		);
+		helper.assertTrue(
+				level.getBlockState(leafPos).is(Blocks.OAK_LEAVES),
+				"Supporting oak leaf block must remain untouched after rejected tree placement"
+		);
+
+		// Normal gameplay survival on leaves must still be active after worldgen checks finish
+		helper.assertTrue(
+				Blocks.OAK_SAPLING.defaultBlockState().canSurvive(level, aboveLeaf),
+				"Normal gameplay oak sapling survival on oak leaves must still work after worldgen checks"
+		);
+		helper.assertTrue(
+				Blocks.SPORE_BLOSSOM.defaultBlockState().canSurvive(level, underLeaf),
+				"Normal gameplay spore blossom survival under oak leaves must still work after worldgen checks"
+		);
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void simpleBlockFeatureDoesNotPlacePlantsOnLeaves(final GameTestHelper helper) {
+		final ServerLevel level = helper.getLevel();
+		final BlockPos leafPos = helper.absolutePos(new BlockPos(2, 2, 2));
+		final BlockPos aboveLeaf = leafPos.above();
+		final BlockPos grassPos = helper.absolutePos(new BlockPos(4, 2, 2));
+		final BlockPos aboveGrass = grassPos.above();
+
+		level.setBlockAndUpdate(leafPos, Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+		level.setBlockAndUpdate(aboveLeaf, Blocks.AIR.defaultBlockState());
+		level.setBlockAndUpdate(grassPos, Blocks.GRASS_BLOCK.defaultBlockState());
+		level.setBlockAndUpdate(aboveGrass, Blocks.AIR.defaultBlockState());
+
+		final SimpleBlockFeature poppyFeature = new SimpleBlockFeature(BlockStateProvider.of(Blocks.POPPY));
+		final SimpleBlockFeature grassFeature = new SimpleBlockFeature(BlockStateProvider.of(Blocks.SHORT_GRASS));
+
+		helper.assertFalse(
+				poppyFeature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), aboveLeaf),
+				"SimpleBlockFeature must not place poppy on top of oak leaves"
+		);
+		helper.assertFalse(
+				grassFeature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), aboveLeaf),
+				"SimpleBlockFeature must not place short grass on top of oak leaves"
+		);
+		helper.assertTrue(
+				level.getBlockState(aboveLeaf).isAir(),
+				"Oak leaf top must remain air after SimpleBlockFeature attempts"
+		);
+
+		// Same feature still places normally on vanilla grass block
+		helper.assertTrue(
+				poppyFeature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), aboveGrass),
+				"SimpleBlockFeature must still place poppy on vanilla grass block"
+		);
+		helper.assertTrue(
+				level.getBlockState(aboveGrass).is(Blocks.POPPY),
+				"Expected poppy to be placed on grass block by SimpleBlockFeature"
+		);
+
+		// Player BlockItem placement on leaves still works immediately afterward
+		final Player player = helper.makeMockPlayer(GameType.CREATIVE);
+		final InteractionResult result = placeItemOnTop(player, level, leafPos, new ItemStack(Items.POPPY));
+		helper.assertTrue(result.consumesAction(), "Player should still be able to place poppy on oak leaves");
+		helper.assertTrue(level.getBlockState(aboveLeaf).is(Blocks.POPPY), "Expected player-placed poppy on oak leaves");
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void naturalMushroomSpreadDoesNotColonizeAdjacentLeaves(final GameTestHelper helper) {
+		final ServerLevel level = helper.getLevel();
+		final BlockPos centerSoil = helper.absolutePos(new BlockPos(2, 2, 2));
+		final BlockPos mushroomPos = centerSoil.above();
+
+		// Surround a podzol block with oak leaves and place an opaque ceiling to keep darkness valid for mushrooms
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				final BlockPos floorPos = centerSoil.offset(dx, 0, dz);
+				final BlockState floorState = (dx == 0 && dz == 0)
+						? Blocks.PODZOL.defaultBlockState()
+						: Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+				level.setBlockAndUpdate(floorPos, floorState);
+				level.setBlockAndUpdate(floorPos.above(), Blocks.AIR.defaultBlockState());
+				level.setBlockAndUpdate(floorPos.above(3), Blocks.STONE.defaultBlockState());
+			}
+		}
+
+		final BlockState mushroomState = Blocks.RED_MUSHROOM.defaultBlockState();
+		level.setBlockAndUpdate(mushroomPos, mushroomState);
+
+		// Trigger many random ticks on the ground mushroom
+		for (int i = 0; i < 400; i++) {
+			mushroomState.randomTick(level, mushroomPos, level.getRandom());
+		}
+
+		// None of the surrounding oak leaves should have had a mushroom spread onto them
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				if (dx == 0 && dz == 0) {
+					continue;
+				}
+				final BlockPos checkPos = mushroomPos.offset(dx, 0, dz);
+				helper.assertTrue(
+						level.getBlockState(checkPos).isAir(),
+						"Ground mushroom must not naturally spread onto adjacent oak leaves at " + checkPos
+				);
+			}
+		}
+
+		// Normal player mushroom survival on leaves remains enabled
+		helper.assertTrue(
+				mushroomState.canSurvive(level, mushroomPos.east()),
+				"Player-placed red mushroom should still survive on adjacent oak leaf"
+		);
 
 		helper.succeed();
 	}
